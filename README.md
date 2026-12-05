@@ -154,11 +154,29 @@ Un QSO se identifica por indicativo + fecha + hora (al minuto) + banda + modo.
 
 Los ADIF generados quedan en `exports/`.
 
+## Herramienta aparte: actividad en LoTW
+
+`lotw_actividad.py` no forma parte del sync: toma un ADIF cualquiera y genera un informe
+Markdown con los indicativos que usan LoTW, ordenados del upload más reciente al más viejo,
+y aparte los que no están en LoTW. Usa la lista pública de usuarios de LoTW
+(`lotw-user-activity.csv`, sin cuenta ni API key), que se guarda en `estado/` y se renueva
+una vez por día.
+
+```bash
+.venv/bin/python lotw_actividad.py log.adi                # escribe log.lotw.md junto al ADIF
+.venv/bin/python lotw_actividad.py log.adi -o informe.md  # otro archivo de salida
+.venv/bin/python lotw_actividad.py log.adi --actualizar   # vuelve a bajar la lista de LoTW
+```
+
+Si un indicativo con prefijo o sufijo (`EA8/DL1ABC`, `DL1ABC/P`) no figura tal cual, se busca
+por el indicativo base y se indica en la tabla.
+
 ## Archivos
 
 | Ruta | Contenido | En git |
 |---|---|---|
 | `wavelog_sync.py` | el programa | sí |
+| `lotw_actividad.py` | informe de actividad en LoTW de un ADIF (aparte del sync) | sí |
 | `wavelog-sync.sh` | lanzador para macOS / Linux, con manejo del venv | sí |
 | `wavelog-sync.bat` | lanzador para Windows, con manejo del venv | sí |
 | `.env.example` | plantilla de configuración | sí |
